@@ -1,0 +1,5 @@
+ord,definition,formula,value,status
+1,Legacy Product tile,completers / all enrolments,0.47203387230386895,retired
+2,Legacy Customer Success tile,Pass / not withdrawn (Distinction excluded),0.550920354771137,renamed pass_rate_excluding_distinction
+3,Legacy Sales tile,(Pass + Distinction) / not withdrawn,0.68569773142577,renamed pass_rate_among_assessed
+4,Governed completion_rate,(Pass + Distinction) / started enrolments,0.5215961486303228,single source of truth

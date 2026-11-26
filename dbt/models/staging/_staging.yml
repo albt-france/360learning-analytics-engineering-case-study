@@ -1,0 +1,220 @@
+version: 2
+
+models:
+  - name: stg_oulad__cohorts
+    description: One row per OULAD presentation, read as a cohort of a programme, with calendar dates built by assumption.
+    columns:
+      - name: program_code
+        description: Programme code (OULAD module AAA to GGG).
+      - name: presentation_code
+        description: Presentation code, year + B (February) or J (October).
+      - name: cohort_code
+        description: "{{ doc('cohort_code') }}"
+        data_tests: [unique, not_null]
+      - name: cohort_year
+        description: Year of the cohort start.
+      - name: length_days
+        description: Length of the presentation in days.
+      - name: cohort_start_date
+        description: Calendar start (1 February or 1 October, assumption).
+      - name: cohort_end_date
+        description: Calendar start + length in days.
+
+  - name: stg_oulad__enrolments
+    description: One row per enrolment with result and registration days. Explicit column list, ids hashed.
+    columns:
+      - name: enrolment_key
+        description: Hash of learner + programme + presentation.
+        data_tests: [unique, not_null]
+      - name: learner_key
+        description: "{{ doc('learner_key') }}"
+        data_tests: [not_null]
+      - name: program_code
+        description: Programme code.
+      - name: presentation_code
+        description: Presentation code.
+      - name: cohort_code
+        description: "{{ doc('cohort_code') }}"
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_oulad__cohorts'), field: cohort_code}}
+      - name: previous_attempts
+        description: Number of previous attempts at the programme.
+      - name: studied_credits
+        description: Credits studied at the time.
+      - name: final_result
+        description: Pass, Distinction, Fail or Withdrawn.
+        data_tests:
+          - accepted_values: {arguments: {values: ['Pass', 'Distinction', 'Fail', 'Withdrawn']}}
+      - name: registration_day
+        description: Registration day relative to the cohort start (negative = before).
+      - name: unregistration_day
+        description: Unregistration day relative to the cohort start; null if the learner never unregistered.
+
+  - name: stg_oulad__content
+    description: One row per content item.
+    columns:
+      - name: content_id
+        description: Content item id.
+        data_tests: [unique, not_null]
+      - name: cohort_code
+        description: "{{ doc('cohort_code') }}"
+      - name: activity_type
+        description: Content type (resource, oucontent, subpage, url, forumng, quiz...).
+      - name: planned_week_from
+        description: First planned week of use, often empty.
+      - name: planned_week_to
+        description: Last planned week of use, often empty.
+
+  - name: stg_oulad__assessments
+    description: One row per assessment.
+    columns:
+      - name: assessment_id
+        description: Assessment id.
+        data_tests: [unique, not_null]
+      - name: cohort_code
+        description: "{{ doc('cohort_code') }}"
+      - name: assessment_type
+        description: TMA (tutor marked), CMA (computer marked) or Exam.
+      - name: due_day
+        description: Due day relative to the cohort start; null for some final exams.
+      - name: weight_pct
+        description: Weight of the assessment in percent.
+
+  - name: stg_oulad__assessment_submissions
+    description: One row per submission.
+    columns:
+      - name: assessment_id
+        description: Assessment id.
+      - name: learner_key
+        description: "{{ doc('learner_key') }}"
+      - name: submitted_day
+        description: Submission day relative to the cohort start.
+      - name: is_banked
+        description: True when the result was carried over from a previous attempt.
+      - name: score
+        description: Score 0-100; null when missing ('?').
+
+  - name: stg_oulad__clicks
+    description: >
+      Click rows from the initial load and the replay batch, de-duplicated by load (event E2). Not unique on
+      (learner, content, day) because the source is not: models aggregate before setting a key.
+    columns:
+      - name: learner_key
+        description: "{{ doc('learner_key') }}"
+      - name: cohort_code
+        description: "{{ doc('cohort_code') }}"
+      - name: content_id
+        description: Content item id.
+      - name: day_offset
+        description: Day relative to the cohort start (-25 to 269).
+      - name: clicks
+        description: Clicks in the row.
+      - name: load_id
+        description: Load that delivered the row (initial or a replay id); only the earliest load is kept.
+        data_tests:
+          - accepted_values: {arguments: {values: ['initial']}}
+
+  - name: stg_sim__accounts
+    description: SIMULATED fictional accounts.
+    columns:
+      - name: account_id
+        description: Account code ACC01..ACC60.
+        data_tests: [unique, not_null]
+      - name: sector
+        description: Generic sector.
+      - name: plan
+        description: Core, Pro or Enterprise.
+        data_tests:
+          - accepted_values: {arguments: {values: ['Core', 'Pro', 'Enterprise']}}
+      - name: contract_start_date
+        description: Contract start.
+      - name: renewal_date
+        description: Next renewal date.
+      - name: arr_eur_hypothetical
+        description: Hypothetical annual recurring revenue (seats 2014 x a list price), EUR.
+
+  - name: stg_sim__account_seats
+    description: SIMULATED seats per account and contract year.
+    columns:
+      - name: account_year_key
+        description: Account + contract year.
+        data_tests: [unique, not_null]
+      - name: account_id
+        description: Account code.
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_sim__accounts'), field: account_id}}
+      - name: contract_year
+        description: Contract year (calendar year of the week).
+      - name: seats_purchased
+        description: Seats purchased for that year.
+
+  - name: stg_sim__learner_account_map
+    description: SIMULATED mapping of each hashed learner to one account.
+    columns:
+      - name: learner_key
+        description: "{{ doc('learner_key') }}"
+        data_tests: [unique, not_null]
+      - name: account_id
+        description: Account code.
+        data_tests:
+          - relationships: {arguments: {to: ref('stg_sim__accounts'), field: account_id}}
+
+  - name: stg_sim__requests
+    description: SIMULATED requests from business teams (roles only).
+    columns:
+      - name: request_id
+        description: R01..R10.
+        data_tests: [unique, not_null]
+      - name: requester_role
+        description: Role of the requester (no names).
+      - name: question
+        description: The question in one sentence.
+      - name: due_days
+        description: Expected delay in working days.
+      - name: status
+        description: Request status.
+      - name: hours_spent
+        description: Time spent answering.
+
+  - name: stg_public__holidays
+    description: PUBLIC DATA UK public holidays (England and UK-wide).
+    columns:
+      - name: holiday_date
+        description: Date.
+        data_tests: [unique]
+      - name: holiday_name
+        description: Name of the holiday.
+
+  - name: stg_cpf__training_files
+    description: PUBLIC DATA CPF training files by year and delivery mode (already aggregated, always summed).
+    columns:
+      - name: year
+        description: Year of validation of the training file.
+      - name: delivery_mode
+        description: Remote, Blended or In person.
+      - name: training_files
+        description: Number of training files.
+      - name: amount_eur
+        description: Amount committed, EUR.
+
+  - name: stg_cpf__training_domains
+    description: PUBLIC DATA CPF training files by year and training domain.
+    columns:
+      - name: year
+        description: Year.
+      - name: training_domain
+        description: Training domain (NSF nomenclature, French labels).
+      - name: training_files
+        description: Number of training files.
+
+  - name: stg_eurostat__participation
+    description: PUBLIC DATA Eurostat AES 2022 participation in education and training, 25-64 year olds.
+    columns:
+      - name: geo
+        description: FR or EU27_2020.
+      - name: year
+        description: Survey year.
+      - name: training_type
+        description: FE_NFE (formal or non-formal), FE (formal), NFE (non-formal).
+      - name: participation_pct
+        description: Participation rate in percent.

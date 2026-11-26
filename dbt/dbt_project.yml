@@ -1,0 +1,33 @@
+name: learning_analytics
+version: "1.0.0"
+config-version: 2
+profile: learning_analytics
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+analysis-paths: ["analyses"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages", "logs"]
+
+# Materialisations are chosen per layer (docs/cost_and_performance.md):
+#   staging      -> view   (thin renames and casts, always fresh, no storage)
+#   intermediate -> view   (business logic reused by several marts)
+#   marts        -> table  (what BI tools and the MCP server read: fast, stable)
+#   fct_learner_activity_daily -> incremental (largest table, only new days are processed)
+#   legacy       -> view   (the three historical team queries, kept only for comparison)
+models:
+  learning_analytics:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: view
+    marts:
+      +materialized: table
+    legacy:
+      +materialized: view
+      +tags: ["legacy"]
+
+tests:
+  learning_analytics:
+    +severity: error

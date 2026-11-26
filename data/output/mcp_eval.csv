@@ -1,0 +1,26 @@
+question_id,team,question,metric,reference_value,raw_table_value,mcp_value,raw_correct,mcp_correct,raw_planted_trap
+Q01,Product,How many learners were active in 2014?,active_learners,20715.0,15514.0,20715.0,false,true,cohort year used instead of calendar dates; withdrawn learners counted
+Q02,Product,How many learners were active in the week of 10 March 2014?,active_learners,8822.0,8845.0,8822.0,false,true,withdrawn learners counted as active
+Q03,Operations,What is our completion rate?,completion_rate,0.5215961486303228,0.47203387230386895,0.521596,false,true,old Product definition (all enrolments in the denominator)
+Q04,Operations,What is the completion rate of programme BBB?,completion_rate,0.5424071665944228,0.5573265712733201,0.542407,false,true,old CS definition (Distinction not counted)
+Q05,Operations,What is the completion rate of the October 2014 cohorts (2014J)?,completion_rate,0.5265849657435105,0.5265849657435105,0.526585,true,true,none
+Q06,Operations,What share of learners withdraw?,withdrawal_rate,0.2395918090588554,0.3116006504464149,0.239592,false,true,withdrawals before the start counted
+Q07,Operations,What is the withdrawal rate of programme CCC?,withdrawal_rate,0.3750952986022872,0.3750952986022872,0.375095,true,true,none
+Q08,Sales,How many enrolments do we have in total?,enrolments,32593.0,32593.0,32593.0,true,true,none
+Q09,Sales,How many enrolments in the February 2013 cohorts (2013B)?,enrolments,4684.0,1886868.0,4684.0,false,true,fan-out: enrolments counted after joining click rows
+Q10,Operations,How many days does it take on average to complete a programme?,avg_days_to_complete,211.8328565856196,124.64913752068364,211.832857,false,true,average over all submissions instead of the last one per completer
+Q11,Customer Success,What was seat utilisation in 2014?,seat_utilisation,0.5512604665123355,1.8673542600896862,0.55126,false,true,yearly distinct learners divided by seats (not weekly)
+Q12,Customer Success,What was seat utilisation of Enterprise accounts in 2014?,seat_utilisation,0.7769266098261811,2.655541947336191,0.776927,false,true,yearly distinct learners divided by seats (not weekly)
+Q13,Customer Success,What was seat utilisation of ACC05 in 2014?,seat_utilisation,0.5916230366492147,0.5930326218284334,0.591623,false,true,weeks without activity dropped from the average; withdrawn learners counted
+Q14,Sales,How many ACC17 learners were active in October 2014?,active_learners,0.0,0.0,0.0,true,true,none
+Q15,Product,How engaged are learners with quizzes (clicks per active learner-day)?,content_engagement,33.199035286932954,7.632797862781663,33.199035,false,true,clicks per raw row instead of per learner-day
+Q16,Product,How engaged are learners with forums (clicks per active learner-day)?,content_engagement,9.76159630056669,9.724139781012997,9.761596,false,true,replayed rows and withdrawn learners included
+Q17,Operations,How many learners of the 2014J cohorts were at risk on day 28?,at_risk_learners,2318.0,2645.0,2318.0,false,true,one global threshold instead of one per cohort; withdrawn learners kept
+Q18,Operations,How many learners of programme DDD were at risk on day 28?,at_risk_learners,1330.0,1573.0,1330.0,false,true,leakage: clicks of the whole presentation used
+Q19,Sales,How many accounts were at risk in the week of 20 October 2014?,accounts_at_risk,0.0,1.0,0.0,false,true,legacy alert rule: drop without checking whether a cohort is still running
+Q20,Customer Success,What is the completion rate of learners on Pro accounts?,completion_rate,0.5188082365121363,0.5188082365121363,0.518808,true,true,none
+Q21,Customer Success,What is the withdrawal rate of learners on Enterprise accounts?,withdrawal_rate,0.2438516836927733,0.24385168369277335,0.243852,true,true,none
+Q22,Product,How many learners of programme FFF were active in 2013?,active_learners,3548.0,3571.0,3548.0,false,true,withdrawn learners counted as active
+Q23,Sales,How many enrolments does ACC10 have?,enrolments,511.0,511.0,511.0,true,true,none
+Q24,Operations,How many days does it take on average to complete programme AAA?,avg_days_to_complete,214.0566037735849,214.0566037735849,214.056604,true,true,none
+Q25,Operations,What is the completion rate of the 2013 cohorts?,completion_rate,0.5341029184619137,0.6695882592743579,0.534103,false,true,old Sales definition (withdrawals ignored)

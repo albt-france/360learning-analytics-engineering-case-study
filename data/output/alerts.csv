@@ -1,0 +1,5 @@
+account_id,week_start,active_last_4w,active_prev_4w,running_cohorts,naive_drop_flag,is_at_risk
+ACC17,2014-10-13,9,172,0,true,false
+ACC17,2014-10-20,0,143,0,true,false
+ACC17,2014-10-27,0,92,0,true,false
+ACC17,2014-11-03,0,40,0,true,false

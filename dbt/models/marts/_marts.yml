@@ -1,0 +1,324 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: Calendar 2012-12-31 to 2015-12-31 with weeks and UK public holidays.
+    columns:
+      - name: date_day
+        description: Date.
+        data_tests: [unique, not_null]
+      - name: week_start
+        description: Monday of the ISO week.
+      - name: month_start
+        description: First day of the month.
+      - name: year
+        description: Calendar year.
+      - name: iso_day_of_week
+        description: 1 = Monday ... 7 = Sunday.
+      - name: is_uk_public_holiday
+        description: True on a UK public holiday.
+      - name: holiday_name
+        description: Name of the holiday.
+      - name: is_holiday_week
+        description: True if the week contains a public holiday.
+
+  - name: metricflow_time_spine
+    description: Daily time spine for the semantic layer.
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        description: Date.
+        granularity: day
+
+  - name: dim_program
+    description: One row per programme.
+    columns:
+      - name: program_code
+        description: Programme code.
+        data_tests: [unique, not_null]
+      - name: n_cohorts
+        description: Number of cohorts.
+      - name: first_cohort_start
+        description: First cohort start.
+      - name: last_cohort_end
+        description: Last cohort end.
+
+  - name: dim_cohort
+    description: One row per cohort.
+    columns:
+      - name: cohort_code
+        description: "{{ doc('cohort_code') }}"
+        data_tests: [unique, not_null]
+      - name: program_code
+        description: Programme code.
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_program'), field: program_code}}
+      - name: presentation_code
+        description: Presentation code.
+      - name: cohort_year
+        description: Start year.
+      - name: length_days
+        description: Length in days.
+      - name: cohort_start_date
+        description: Start date (assumption).
+      - name: cohort_end_date
+        description: End date.
+
+  - name: dim_content
+    description: One row per content item.
+    columns:
+      - name: content_id
+        description: Content id.
+        data_tests: [unique, not_null]
+      - name: cohort_code
+        description: "{{ doc('cohort_code') }}"
+      - name: activity_type
+        description: Content type.
+      - name: planned_week_from
+        description: Planned first week.
+      - name: planned_week_to
+        description: Planned last week.
+
+  - name: dim_account
+    description: SIMULATED accounts with 2014 seats and mapped learners.
+    columns:
+      - name: account_id
+        description: Account code.
+        data_tests: [unique, not_null]
+      - name: sector
+        description: Generic sector.
+      - name: plan
+        description: Core, Pro or Enterprise.
+        data_tests:
+          - accepted_values: {arguments: {values: ['Core', 'Pro', 'Enterprise']}}
+      - name: contract_start_date
+        description: Contract start.
+      - name: renewal_date
+        description: Next renewal.
+      - name: arr_eur_hypothetical
+        description: Hypothetical ARR, EUR.
+      - name: seats_2014
+        description: Seats purchased for 2014.
+      - name: mapped_learners
+        description: Learners mapped to the account.
+
+  - name: fct_enrolments
+    description: "Grain: one enrolment. Source of truth for completion, withdrawal and day-28 risk. {{ doc('completion_definition') }}"
+    columns:
+      - name: enrolment_key
+        description: Enrolment key (the grain).
+        data_tests: [unique, not_null]
+      - name: learner_key
+        description: "{{ doc('learner_key') }}"
+        data_tests: [not_null]
+      - name: account_id
+        description: Account of the learner (SIMULATED mapping).
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_account'), field: account_id}}
+      - name: plan
+        description: Plan of the account.
+      - name: sector
+        description: Sector of the account.
+      - name: program_code
+        description: Programme code.
+      - name: presentation_code
+        description: Presentation code.
+      - name: cohort_code
+        description: "{{ doc('cohort_code') }}"
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_cohort'), field: cohort_code}}
+      - name: cohort_year
+        description: Cohort start year.
+      - name: cohort_start_date
+        description: Cohort start date.
+      - name: cohort_end_date
+        description: Cohort end date.
+      - name: final_result
+        description: Final result.
+        data_tests:
+          - accepted_values: {arguments: {values: ['Pass', 'Distinction', 'Fail', 'Withdrawn']}}
+      - name: enrolment_status
+        description: Lifecycle status.
+        data_tests:
+          - accepted_values: {arguments: {values: ['withdrawn_before_start', 'withdrawn', 'completed', 'not_completed']}}
+      - name: is_started
+        description: Not unregistered on or before day 0.
+      - name: is_completed
+        description: Pass or Distinction.
+      - name: is_withdrawn_after_start
+        description: Started and Withdrawn.
+      - name: is_enrolled_at_day28
+        description: Still enrolled on day 28.
+      - name: unregistration_day
+        description: Unregistration day.
+      - name: unregistration_date
+        description: Unregistration date.
+      - name: days_to_complete
+        description: Completers only.
+      - name: total_clicks
+        description: Clicks over the whole presentation.
+      - name: clicks_to_day28
+        description: Clicks up to day 28.
+      - name: is_at_risk_day28
+        description: "{{ doc('at_risk_definition') }}"
+
+  - name: fct_learner_activity_daily
+    description: "Grain: learner x cohort x day x content type. Incremental. {{ doc('counts_as_active') }}"
+    columns:
+      - name: activity_key
+        description: Grain key.
+        data_tests: [unique, not_null]
+      - name: learner_key
+        description: "{{ doc('learner_key') }}"
+      - name: learner_day_key
+        description: Learner + date, for counting learner-days.
+      - name: account_id
+        description: Account (SIMULATED mapping).
+        data_tests: [not_null]
+      - name: plan
+        description: Plan of the account.
+      - name: program_code
+        description: Programme code.
+      - name: cohort_code
+        description: "{{ doc('cohort_code') }}"
+      - name: presentation_code
+        description: Presentation code.
+      - name: activity_date
+        description: Calendar date.
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_date'), field: date_day}}
+      - name: day_offset
+        description: Day relative to cohort start.
+      - name: activity_type
+        description: Content type.
+      - name: counts_as_active
+        description: "{{ doc('counts_as_active') }}"
+      - name: clicks
+        description: Clicks.
+      - name: content_items
+        description: Distinct content items.
+
+  - name: fct_assessments
+    description: "Grain: one submission."
+    columns:
+      - name: submission_key
+        description: Assessment + learner.
+        data_tests: [unique, not_null]
+      - name: assessment_id
+        description: Assessment id.
+      - name: learner_key
+        description: "{{ doc('learner_key') }}"
+      - name: cohort_code
+        description: "{{ doc('cohort_code') }}"
+      - name: assessment_type
+        description: TMA, CMA or Exam.
+      - name: due_day
+        description: Due day.
+      - name: weight_pct
+        description: Weight.
+      - name: submitted_day
+        description: Submission day.
+      - name: days_late
+        description: Submission day minus due day.
+      - name: is_banked
+        description: Carried over from a previous attempt.
+      - name: score
+        description: Score.
+
+  - name: fct_account_weekly
+    description: "Grain: account x week (dense). Seats, active learners, alert flags. {{ doc('account_alert_definition') }}"
+    columns:
+      - name: account_week_key
+        description: Account + week.
+        data_tests: [unique, not_null]
+      - name: account_id
+        description: Account code.
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_account'), field: account_id}}
+      - name: plan
+        description: Plan.
+      - name: sector
+        description: Sector.
+      - name: renewal_date
+        description: Renewal date.
+      - name: week_start
+        description: Monday of the week.
+      - name: contract_year
+        description: Calendar year of the week.
+      - name: seats
+        description: Seats purchased for the contract year.
+        data_tests: [not_null]
+      - name: active_learners
+        description: Distinct active learners in the week.
+      - name: running_cohorts
+        description: Cohorts of the account running during the week.
+      - name: active_last_4w
+        description: Sum of weekly active learners, last 4 weeks.
+      - name: active_prev_4w
+        description: Sum of weekly active learners, the 4 weeks before.
+      - name: naive_drop_flag
+        description: Legacy alert rule (drop only).
+      - name: is_at_risk
+        description: Governed alert (drop while a cohort is running).
+
+  - name: mart_market_context
+    description: PUBLIC DATA French training market (CPF) and adult participation in training (Eurostat). Context only.
+    columns:
+      - name: source
+        description: Data source.
+      - name: year
+        description: Year.
+      - name: geo
+        description: Country or EU aggregate.
+      - name: breakdown
+        description: delivery_mode or training_type.
+      - name: category
+        description: Category of the breakdown.
+      - name: value
+        description: Value (files or percent).
+      - name: unit
+        description: Unit of the value.
+      - name: share_of_year
+        description: Share of the year's training files (CPF only).
+
+  - name: rpt_at_risk_score_evaluation
+    description: Event E5, AUC of a leaky full-presentation score vs the day-28 score (PUBLIC DATA).
+    columns:
+      - name: variant
+        description: leaky_full_presentation or day28_only.
+        data_tests: [unique]
+      - name: population
+        description: Enrolments started and still enrolled on day 28.
+      - name: not_completed
+        description: Of which not completed.
+      - name: auc
+        description: Area under the ROC curve (0.5 = random).
+      - name: flagged_not_completed_share
+        description: Share not completed among learners flagged at risk.
+      - name: base_not_completed_share
+        description: Share not completed in the whole population.
+
+  - name: legacy_product_dashboard
+    description: LEGACY Product engagement tile (SIMULATED history), kept only for comparison. See docs/data_issues_log.md.
+    columns:
+      - name: week_start
+        description: Week.
+      - name: weekly_active_learners
+        description: Learners with a click, withdrawn learners included (defect).
+      - name: completion_rate_product
+        description: Completers / all enrolments (one of three definitions).
+  - name: legacy_cs_dashboard
+    description: LEGACY Customer Success completion tile (SIMULATED history).
+    columns:
+      - name: completion_rate_cs
+        description: Pass / not withdrawn (Distinction excluded).
+  - name: legacy_sales_dashboard
+    description: LEGACY Sales programme-health tile (SIMULATED history).
+    columns:
+      - name: enrolments
+        description: Enrolments counted after a join to submissions (fan-out).
+      - name: completion_rate_sales
+        description: (Pass + Distinction) / not withdrawn.

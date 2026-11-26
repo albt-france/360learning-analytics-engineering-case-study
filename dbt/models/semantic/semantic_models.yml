@@ -1,0 +1,146 @@
+version: 2
+
+# Semantic layer: the ONE place where business metrics are defined. Looker views (lookml/), the MCP server
+# (mcp_server/) and docs/metric_dictionary.md all reuse these definitions. Group-by dimensions are denormalised on
+# each fact so that a question never needs a join chosen by the caller.
+
+semantic_models:
+  - name: enrolment
+    description: One row per enrolment (learner x cohort). Completion, withdrawal, time to complete, day-28 risk.
+    model: ref('fct_enrolments')
+    defaults:
+      agg_time_dimension: cohort_start_date
+    entities:
+      - name: enrolment
+        type: primary
+        expr: enrolment_key
+    dimensions:
+      - name: cohort_start_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: program_code
+        type: categorical
+      - name: cohort_code
+        type: categorical
+      - name: presentation_code
+        type: categorical
+      - name: cohort_year
+        type: categorical
+      - name: account_id
+        type: categorical
+      - name: plan
+        type: categorical
+      - name: sector
+        type: categorical
+      - name: final_result
+        type: categorical
+    measures:
+      - name: enrolment_count
+        description: Number of enrolments.
+        agg: count
+        expr: enrolment_key
+      - name: started_enrolments
+        description: Enrolments not withdrawn on or before the first day.
+        agg: sum
+        expr: "case when is_started then 1 else 0 end"
+      - name: completed_enrolments
+        description: Enrolments with final result Pass or Distinction.
+        agg: sum
+        expr: "case when is_completed then 1 else 0 end"
+      - name: withdrawn_after_start
+        description: Started enrolments whose final result is Withdrawn.
+        agg: sum
+        expr: "case when is_withdrawn_after_start then 1 else 0 end"
+      - name: assessed_enrolments
+        description: Enrolments with a final result other than Withdrawn.
+        agg: sum
+        expr: "case when final_result <> 'Withdrawn' then 1 else 0 end"
+      - name: passed_without_distinction
+        description: Enrolments with final result Pass (Distinction excluded).
+        agg: sum
+        expr: "case when final_result = 'Pass' then 1 else 0 end"
+      - name: days_to_complete
+        description: Day of the last assessed submission, completers only.
+        agg: average
+        expr: days_to_complete
+      - name: at_risk_day28_count
+        description: Enrolments flagged at risk on day 28.
+        agg: sum
+        expr: "case when is_at_risk_day28 then 1 else 0 end"
+
+  - name: learner_activity
+    description: One row per learner x cohort x day x content type, with clicks.
+    model: ref('fct_learner_activity_daily')
+    defaults:
+      agg_time_dimension: activity_date
+    entities:
+      - name: learner_activity
+        type: primary
+        expr: activity_key
+    dimensions:
+      - name: activity_date
+        type: time
+        type_params:
+          time_granularity: day
+      - name: program_code
+        type: categorical
+      - name: cohort_code
+        type: categorical
+      - name: presentation_code
+        type: categorical
+      - name: account_id
+        type: categorical
+      - name: plan
+        type: categorical
+      - name: activity_type
+        type: categorical
+    measures:
+      - name: active_learner_count
+        description: Distinct learners with at least one click before they unregistered.
+        agg: count_distinct
+        expr: "case when counts_as_active then learner_key end"
+      - name: click_count
+        description: Clicks by active learners.
+        agg: sum
+        expr: "case when counts_as_active then clicks else 0 end"
+      - name: active_learner_days
+        description: Distinct (learner, day) pairs with activity before unregistration.
+        agg: count_distinct
+        expr: "case when counts_as_active then learner_day_key end"
+
+  - name: account_week
+    description: One row per account x week (SIMULATED accounts and seats, PUBLIC activity).
+    model: ref('fct_account_weekly')
+    defaults:
+      agg_time_dimension: week_start
+    entities:
+      - name: account_week
+        type: primary
+        expr: account_week_key
+    dimensions:
+      - name: week_start
+        type: time
+        type_params:
+          time_granularity: day
+      - name: account_id
+        type: categorical
+      - name: plan
+        type: categorical
+      - name: sector
+        type: categorical
+      - name: contract_year
+        type: categorical
+    measures:
+      - name: active_learner_weeks
+        description: Sum over weeks of weekly active learners.
+        agg: sum
+        expr: active_learners
+      - name: seat_weeks
+        description: Sum over weeks of seats purchased.
+        agg: sum
+        expr: seats
+      - name: at_risk_account_weeks
+        description: Account-weeks flagged by the governed alert.
+        agg: sum
+        expr: "case when is_at_risk then 1 else 0 end"

@@ -1,0 +1,61 @@
+account_id,plan,sector,contract_start,renewal_date,arr_eur_hypothetical
+ACC01,Pro,financial services,2013-01-07,2014-11-26,14345
+ACC02,Enterprise,healthcare,2013-01-09,2015-03-18,23380
+ACC03,Enterprise,public sector,2013-01-28,2015-05-23,22960
+ACC04,Pro,hospitality,2013-01-30,2015-06-05,8930
+ACC05,Pro,energy,2013-01-18,2014-12-23,18145
+ACC06,Core,retail,2013-01-14,2014-12-25,9780
+ACC07,Pro,manufacturing,2013-01-11,2014-11-11,23275
+ACC08,Core,energy,2013-01-19,2014-12-04,7140
+ACC09,Enterprise,public sector,2013-01-18,2015-03-05,55300
+ACC10,Core,financial services,2013-01-09,2015-03-03,12780
+ACC11,Pro,public sector,2013-01-01,2015-01-23,13395
+ACC12,Pro,public sector,2013-01-05,2015-01-10,20710
+ACC13,Enterprise,manufacturing,2013-01-29,2015-05-04,34580
+ACC14,Enterprise,public sector,2013-01-13,2015-02-12,37520
+ACC15,Enterprise,software,2013-01-15,2015-04-29,39060
+ACC16,Core,software,2013-01-15,2015-06-02,4680
+ACC17,Core,hospitality,2014-01-15,2015-01-11,5640
+ACC18,Core,hospitality,2013-01-02,2014-12-17,6660
+ACC19,Core,healthcare,2013-01-03,2015-05-31,9240
+ACC20,Pro,public sector,2013-01-09,2015-03-22,22135
+ACC21,Core,healthcare,2013-01-15,2015-01-06,11400
+ACC22,Pro,public sector,2013-01-21,2015-03-19,23370
+ACC23,Pro,retail,2013-01-15,2015-02-24,18240
+ACC24,Core,energy,2013-01-14,2015-05-21,5400
+ACC25,Core,energy,2013-01-29,2014-12-29,8280
+ACC26,Core,energy,2013-01-05,2015-06-09,2520
+ACC27,Core,hospitality,2013-01-18,2015-05-27,3120
+ACC28,Core,financial services,2013-01-17,2014-12-12,4860
+ACC29,Core,energy,2013-01-15,2014-12-09,5160
+ACC30,Core,software,2013-01-25,2015-02-28,11400
+ACC31,Pro,energy,2013-01-09,2014-11-12,8455
+ACC32,Core,logistics,2013-01-29,2015-01-07,6240
+ACC33,Core,financial services,2013-01-10,2015-02-06,20700
+ACC34,Enterprise,logistics,2013-01-17,2015-06-04,38920
+ACC35,Pro,logistics,2013-01-16,2015-06-09,22705
+ACC36,Pro,retail,2013-01-26,2014-12-06,8265
+ACC37,Enterprise,healthcare,2013-01-14,2015-05-18,39620
+ACC38,Core,software,2013-01-09,2014-11-23,5160
+ACC39,Pro,healthcare,2013-01-01,2015-04-16,12540
+ACC40,Core,financial services,2013-01-11,2015-05-08,14400
+ACC41,Core,hospitality,2013-01-25,2015-05-17,3000
+ACC42,Pro,hospitality,2013-01-01,2014-12-22,22420
+ACC43,Core,financial services,2013-01-27,2015-05-18,11280
+ACC44,Enterprise,public sector,2013-01-17,2014-11-28,30940
+ACC45,Core,logistics,2013-01-05,2015-02-25,3660
+ACC46,Enterprise,retail,2013-01-10,2015-02-14,52920
+ACC47,Pro,energy,2013-01-17,2015-01-11,12350
+ACC48,Enterprise,logistics,2013-01-10,2014-11-07,59780
+ACC49,Core,hospitality,2013-01-04,2015-04-21,10080
+ACC50,Core,logistics,2013-01-20,2015-01-15,20940
+ACC51,Core,logistics,2013-01-21,2015-03-28,8160
+ACC52,Pro,retail,2013-01-04,2015-02-01,8170
+ACC53,Core,logistics,2013-01-09,2015-01-24,9120
+ACC54,Pro,energy,2013-01-08,2015-05-16,17765
+ACC55,Core,manufacturing,2013-01-20,2014-11-23,19500
+ACC56,Core,hospitality,2013-01-22,2015-04-14,17640
+ACC57,Pro,retail,2013-01-22,2015-04-16,18620
+ACC58,Core,manufacturing,2013-01-29,2015-01-25,23220
+ACC59,Enterprise,financial services,2013-01-24,2014-12-30,22260
+ACC60,Core,education services,2013-01-10,2014-11-04,6300

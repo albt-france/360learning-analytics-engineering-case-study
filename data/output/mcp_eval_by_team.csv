@@ -1,0 +1,6 @@
+team,questions,raw_table_accuracy,mcp_accuracy
+All teams,25,0.32,1.0
+Operations,10,0.3,1.0
+Customer Success,5,0.4,1.0
+Product,5,0.0,1.0
+Sales,5,0.6,1.0

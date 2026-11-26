@@ -1,0 +1,7 @@
+geo,year,training_type,participation_pct
+EU27_2020,2022,FE,6.3
+FR,2022,FE,3.7
+EU27_2020,2022,FE_NFE,46.6
+FR,2022,FE_NFE,50.8
+EU27_2020,2022,NFE,44.0
+FR,2022,NFE,49.7

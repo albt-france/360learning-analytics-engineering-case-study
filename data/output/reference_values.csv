@@ -1,0 +1,26 @@
+question_id,metric,reference_value,engine
+Q01,active_learners,20715.0,MetricFlow 0.16.0
+Q02,active_learners,8822.0,MetricFlow 0.16.0
+Q03,completion_rate,0.5215961486303228,MetricFlow 0.16.0
+Q04,completion_rate,0.5424071665944228,MetricFlow 0.16.0
+Q05,completion_rate,0.5265849657435105,MetricFlow 0.16.0
+Q06,withdrawal_rate,0.23959180905885544,MetricFlow 0.16.0
+Q07,withdrawal_rate,0.3750952986022872,MetricFlow 0.16.0
+Q08,enrolments,32593.0,MetricFlow 0.16.0
+Q09,enrolments,4684.0,MetricFlow 0.16.0
+Q10,avg_days_to_complete,211.83285658561957,MetricFlow 0.16.0
+Q11,seat_utilisation,0.5512604665123355,MetricFlow 0.16.0
+Q12,seat_utilisation,0.7769266098261811,MetricFlow 0.16.0
+Q13,seat_utilisation,0.5916230366492147,MetricFlow 0.16.0
+Q14,active_learners,0.0,MetricFlow 0.16.0
+Q15,content_engagement,33.199035286932954,MetricFlow 0.16.0
+Q16,content_engagement,9.76159630056669,MetricFlow 0.16.0
+Q17,at_risk_learners,2318.0,MetricFlow 0.16.0
+Q18,at_risk_learners,1330.0,MetricFlow 0.16.0
+Q19,accounts_at_risk,0.0,MetricFlow 0.16.0
+Q20,completion_rate,0.5188082365121363,MetricFlow 0.16.0
+Q21,withdrawal_rate,0.24385168369277335,MetricFlow 0.16.0
+Q22,active_learners,3548.0,MetricFlow 0.16.0
+Q23,enrolments,511.0,MetricFlow 0.16.0
+Q24,avg_days_to_complete,214.0566037735849,MetricFlow 0.16.0
+Q25,completion_rate,0.5341029184619137,MetricFlow 0.16.0

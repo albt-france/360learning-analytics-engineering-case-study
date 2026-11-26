@@ -1,0 +1,112 @@
+version: 2
+
+# Files are read in place by DuckDB (dbt-duckdb external_location); paths are relative to the dbt/ folder.
+# Freshness: not applicable. OULAD (2013-2014), the CPF and Eurostat extracts and the simulated tables are frozen files,
+# so no freshness check is configured. With a live Snowflake source, a `loaded_at_field` and a 24 h warn / 48 h error
+# freshness rule would be added here.
+
+sources:
+  - name: oulad
+    description: >
+      PUBLIC DATA. Open University Learning Analytics Dataset (UCI id 349, CC BY 4.0), UK university, 2013-2014.
+      Used as a stand-in for LMS event data. Read as text (all_varchar) because missing values are coded '?' or empty;
+      staging models cast them with try_cast. Demographic columns were not loaded.
+    meta:
+      external_location: "read_csv('../data/raw/oulad/{name}.csv', all_varchar=true, header=true)"
+    tables:
+      - name: courses
+        description: One row per module presentation (22 rows) with its length in days.
+        columns:
+          - name: code_module
+            description: Module code (AAA to GGG), modelled as a programme.
+          - name: code_presentation
+            description: Presentation code, year + B (February start) or J (October start), modelled as a cohort.
+          - name: module_presentation_length
+            description: Length of the presentation in days.
+      - name: studentInfo
+        description: One row per learner enrolment and its final result. Only the columns listed here are selected.
+        columns:
+          - name: code_module
+            description: Module code.
+          - name: code_presentation
+            description: Presentation code.
+          - name: id_student
+            description: Pseudonymised learner id from the source; re-hashed into learner_key in staging.
+          - name: num_of_prev_attempts
+            description: Number of previous attempts at this module.
+          - name: studied_credits
+            description: Credits studied by the learner at the time.
+          - name: final_result
+            description: Pass, Distinction, Fail or Withdrawn.
+      - name: studentRegistration
+        description: Registration and unregistration day of each enrolment, relative to the presentation start.
+        columns:
+          - name: id_student
+            description: Pseudonymised learner id.
+          - name: date_registration
+            description: Day of registration (negative = before the start).
+          - name: date_unregistration
+            description: Day of unregistration, empty when the learner did not unregister.
+      - name: assessments
+        description: Assessments of each presentation (TMA, CMA, Exam), due day and weight.
+        columns:
+          - name: id_assessment
+            description: Assessment id.
+      - name: studentAssessment
+        description: Submissions and scores (score can be '?').
+        columns:
+          - name: id_assessment
+            description: Assessment id.
+      - name: vle
+        description: Content items of the virtual learning environment (6,364 items) and their type.
+        columns:
+          - name: id_site
+            description: Content item id.
+      - name: studentVle
+        description: >
+          Daily clicks per learner and content item (10.66M rows, 454 MB). Not unique on (learner, content, day):
+          the source keeps several rows per day, so models aggregate before setting a key.
+        columns:
+          - name: sum_click
+            description: Number of clicks in that row.
+
+  - name: sim
+    description: >
+      SIMULATED (seed 42, src/simulate_accounts.py). Fictional B2B customer accounts and their seats, the mapping of
+      hashed learners to accounts, a pipeline replay batch and business requests. Not 360Learning data.
+    meta:
+      external_location: "read_csv('../data/sim/{name}.csv', header=true)"
+    tables:
+      - name: accounts
+        description: 60 fictional accounts ACC01..ACC60, generic sector, plan, contract dates, hypothetical ARR.
+      - name: account_seats
+        description: Seats purchased per account and contract year.
+      - name: learner_account_map
+        description: Each hashed learner_key belongs to exactly one account.
+      - name: vle_replay_batch
+        description: A pipeline replay that re-sent one week of click rows for one account (event E2).
+        meta:
+          external_location: "read_csv('../data/sim/vle_replay_batch.csv', all_varchar=true, header=true)"
+      - name: requests
+        description: Ten requests from business teams (roles only).
+
+  - name: eval
+    description: Results of tests/eval_mcp.py, loaded into the warehouse after the semantic layer is built.
+    schema: main
+    tables:
+      - name: mcp_eval_results
+        description: One row per evaluation question with the raw-table answer, the MCP answer and the reference value.
+
+  - name: public
+    description: PUBLIC DATA. Market context and calendar files written by src/download_public.py.
+    meta:
+      external_location: "read_csv('../data/public/{name}.csv', header=true)"
+    tables:
+      - name: cpf_by_year_mode
+        description: Mon Compte Formation training files by year and delivery mode (Caisse des Dépôts, Licence Ouverte v2.0).
+      - name: cpf_by_year_domain
+        description: Mon Compte Formation training files by year and training domain.
+      - name: eurostat_aes_participation
+        description: Eurostat Adult Education Survey (trng_aes_100), 2022, participation of 25-64 year olds, France and EU27.
+      - name: uk_public_holidays
+        description: UK public holidays 2013-2015 (Nager.Date), England and UK-wide days.

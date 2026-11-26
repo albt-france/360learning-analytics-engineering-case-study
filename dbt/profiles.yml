@@ -1,0 +1,20 @@
+# Profile kept in the repository on purpose: relative path, no secret.
+# Run dbt from the dbt/ folder:  dbt build --profiles-dir .
+learning_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../warehouse/learning.duckdb
+      threads: 4
+    # Example of the switch to Snowflake (never executed in this study; credentials come from environment variables):
+    # snowflake:
+    #   type: snowflake
+    #   account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+    #   user: "{{ env_var('SNOWFLAKE_USER') }}"
+    #   authenticator: externalbrowser
+    #   role: TRANSFORMER
+    #   warehouse: TRANSFORMING_XS
+    #   database: ANALYTICS
+    #   schema: LEARNING
+    #   threads: 8

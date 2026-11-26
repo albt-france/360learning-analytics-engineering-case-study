@@ -1,0 +1,171 @@
+version: 2
+
+# Each description is written for a non-technical reader: it is what the BI tool and the MCP server show.
+metrics:
+  - name: enrolments
+    label: Enrolments
+    description: "How many enrolments (one learner in one cohort). Counted once per enrolment, never after a join."
+    type: simple
+    type_params:
+      measure: enrolment_count
+    meta: {owner: Analytics Engineering, grain: enrolment}
+
+  - name: active_learners
+    label: Active learners
+    description: "How many different learners clicked at least once in the period. Clicks made after a learner unregistered do not count."
+    type: simple
+    type_params:
+      measure: active_learner_count
+    meta: {owner: Product analytics, grain: learner x day}
+
+  - name: completion_rate
+    label: Completion rate
+    description: "Share of started enrolments that finished with Pass or Distinction. Learners who withdrew before day 1 are excluded; withdrawals after the start count as not completed. The only metric called completion rate."
+    type: ratio
+    type_params:
+      numerator: completed_enrolments
+      denominator: started_enrolments
+    meta: {owner: Analytics Engineering, grain: enrolment}
+
+  - name: pass_rate_among_assessed
+    label: Pass rate among assessed learners
+    description: "Former Sales 'completion rate', renamed: Pass or Distinction among learners who received a result (withdrawals ignored). Not a completion rate."
+    type: ratio
+    type_params:
+      numerator: completed_enrolments
+      denominator: assessed_enrolments
+    meta: {owner: Sales operations, grain: enrolment}
+
+  - name: pass_rate_excluding_distinction
+    label: Pass rate excluding distinction
+    description: "Former Customer Success 'completion rate', renamed: Pass only (Distinction excluded) among learners who received a result. Not a completion rate."
+    type: ratio
+    type_params:
+      numerator: passed_without_distinction
+      denominator: assessed_enrolments
+    meta: {owner: Customer Success, grain: enrolment}
+
+  - name: withdrawal_rate
+    label: Withdrawal rate
+    description: "Share of started enrolments that ended as Withdrawn."
+    type: ratio
+    type_params:
+      numerator: withdrawn_after_start
+      denominator: started_enrolments
+    meta: {owner: Analytics Engineering, grain: enrolment}
+
+  - name: avg_days_to_complete
+    label: Average days to complete
+    description: "For learners who completed: average number of days from the cohort start to their last assessed submission."
+    type: simple
+    type_params:
+      measure: days_to_complete
+    meta: {owner: Operations, grain: enrolment}
+
+  - name: seat_utilisation
+    label: Seat utilisation
+    description: "Weekly active learners divided by seats purchased, averaged over the weeks of the period (SIMULATED seats)."
+    type: ratio
+    type_params:
+      numerator: active_learner_weeks
+      denominator: seat_weeks
+    meta: {owner: Customer Success, grain: account x week}
+
+  - name: content_engagement
+    label: Content engagement
+    description: "Average clicks per active learner-day, by content type if grouped by activity_type."
+    type: ratio
+    type_params:
+      numerator: click_count
+      denominator: active_learner_days
+    meta: {owner: Product analytics, grain: learner x day}
+
+  - name: at_risk_learners
+    label: Learners at risk on day 28
+    description: "Learners still enrolled on day 28 whose clicks up to day 28 are in the bottom quarter of their cohort. Uses only what is known on day 28."
+    type: simple
+    type_params:
+      measure: at_risk_day28_count
+    meta: {owner: Operations, grain: enrolment}
+
+  - name: accounts_at_risk
+    label: Accounts at risk
+    description: "Account-weeks where active learners of the last 4 weeks fell to 20% or less of the 4 weeks before, WHILE a cohort of the account is still running. A drop after the planned end of a programme is not counted."
+    type: simple
+    type_params:
+      measure: at_risk_account_weeks
+    meta: {owner: Customer Success, grain: account x week}
+
+  # Building blocks of the ratio metrics (helper: true -> not listed by the MCP server or in BI menus).
+  - name: completed_enrolments
+    label: Completed enrolments
+    description: "Enrolments with Pass or Distinction."
+    type: simple
+    type_params:
+      measure: completed_enrolments
+    meta: {helper: true}
+
+  - name: started_enrolments
+    label: Started enrolments
+    description: "Enrolments not withdrawn on or before day 0."
+    type: simple
+    type_params:
+      measure: started_enrolments
+    meta: {helper: true}
+
+  - name: withdrawn_after_start
+    label: Withdrawn after start
+    description: "Started enrolments ending as Withdrawn."
+    type: simple
+    type_params:
+      measure: withdrawn_after_start
+    meta: {helper: true}
+
+  - name: assessed_enrolments
+    label: Assessed enrolments
+    description: "Enrolments with a result other than Withdrawn."
+    type: simple
+    type_params:
+      measure: assessed_enrolments
+    meta: {helper: true}
+
+  - name: passed_without_distinction
+    label: Passed without distinction
+    description: "Enrolments with result Pass."
+    type: simple
+    type_params:
+      measure: passed_without_distinction
+    meta: {helper: true}
+
+  - name: active_learner_weeks
+    label: Active learner-weeks
+    description: "Sum over weeks of weekly active learners."
+    type: simple
+    type_params:
+      measure: active_learner_weeks
+    meta: {helper: true}
+
+  - name: seat_weeks
+    label: Seat-weeks
+    description: "Sum over weeks of seats purchased."
+    type: simple
+    type_params:
+      measure: seat_weeks
+    meta: {helper: true}
+
+  - name: click_count
+    label: Clicks
+    description: "Clicks by active learners."
+    type: simple
+    type_params:
+      measure: click_count
+    meta: {helper: true}
+
+  - name: active_learner_days
+    label: Active learner-days
+    description: "Distinct learner-days with activity."
+    type: simple
+    type_params:
+      measure: active_learner_days
+    meta: {helper: true}
+

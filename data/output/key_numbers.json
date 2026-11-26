@@ -1,0 +1,12 @@
+{
+ "dbt_tests": "65/65",
+ "legacy_completion_range": "47.2% to 68.6%",
+ "governed_completion": "52.2%",
+ "rows_read_cut": "99.9%",
+ "mcp_accuracy": "25/25",
+ "raw_accuracy": "8/25",
+ "auc_leaky": "0.83",
+ "auc_day28": "0.66",
+ "util_total": "54.3% to 55.1%",
+ "legacy_alerts": "4 legacy alerts"
+}

@@ -1,0 +1,28 @@
+name: CI (parse and static checks)
+
+# Runs without downloading OULAD: it checks that the dbt project parses (models, tests, semantic layer),
+# that the LookML parses and matches the metric descriptions, and that the metric compiler compiles every metric.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - run: pip install "dbt-metricflow[dbt-duckdb]==0.16.0" dbt-duckdb==1.11.1 lkml==1.3.7 pyyaml duckdb
+      - name: dbt parse
+        working-directory: dbt
+        run: dbt parse --profiles-dir .
+      - name: LookML
+        run: python tests/test_lookml.py
+      - name: Metric compiler
+        run: python -c "import sys; sys.path.insert(0,'src'); import metrics_compiler as m; [m.compile_query(x) for x in m.public_metrics()]; print('ok')"

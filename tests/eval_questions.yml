@@ -1,0 +1,29 @@
+# 25 business questions for the MCP evaluation (event E7). No language model is called: the mapping
+# question -> tool call below was written by hand. Each call returns one value. The reference value of each
+# question comes from MetricFlow (src/mf_reference.py) on the same semantic layer.
+questions:
+  - {id: Q01, team: Product, question: "How many learners were active in 2014?", call: {metric: active_learners, start: "2014-01-01", end: "2014-12-31"}}
+  - {id: Q02, team: Product, question: "How many learners were active in the week of 10 March 2014?", call: {metric: active_learners, start: "2014-03-10", end: "2014-03-16"}}
+  - {id: Q03, team: Operations, question: "What is our completion rate?", call: {metric: completion_rate}}
+  - {id: Q04, team: Operations, question: "What is the completion rate of programme BBB?", call: {metric: completion_rate, filters: {program_code: BBB}}}
+  - {id: Q05, team: Operations, question: "What is the completion rate of the October 2014 cohorts (2014J)?", call: {metric: completion_rate, filters: {presentation_code: 2014J}}}
+  - {id: Q06, team: Operations, question: "What share of learners withdraw?", call: {metric: withdrawal_rate}}
+  - {id: Q07, team: Operations, question: "What is the withdrawal rate of programme CCC?", call: {metric: withdrawal_rate, filters: {program_code: CCC}}}
+  - {id: Q08, team: Sales, question: "How many enrolments do we have in total?", call: {metric: enrolments}}
+  - {id: Q09, team: Sales, question: "How many enrolments in the February 2013 cohorts (2013B)?", call: {metric: enrolments, filters: {presentation_code: 2013B}}}
+  - {id: Q10, team: Operations, question: "How many days does it take on average to complete a programme?", call: {metric: avg_days_to_complete}}
+  - {id: Q11, team: Customer Success, question: "What was seat utilisation in 2014?", call: {metric: seat_utilisation, filters: {contract_year: 2014}}}
+  - {id: Q12, team: Customer Success, question: "What was seat utilisation of Enterprise accounts in 2014?", call: {metric: seat_utilisation, filters: {plan: Enterprise, contract_year: 2014}}}
+  - {id: Q13, team: Customer Success, question: "What was seat utilisation of ACC05 in 2014?", call: {metric: seat_utilisation, filters: {account_id: ACC05, contract_year: 2014}}}
+  - {id: Q14, team: Sales, question: "How many ACC17 learners were active in October 2014?", call: {metric: active_learners, filters: {account_id: ACC17}, start: "2014-10-01", end: "2014-10-31"}}
+  - {id: Q15, team: Product, question: "How engaged are learners with quizzes (clicks per active learner-day)?", call: {metric: content_engagement, filters: {activity_type: quiz}}}
+  - {id: Q16, team: Product, question: "How engaged are learners with forums (clicks per active learner-day)?", call: {metric: content_engagement, filters: {activity_type: forumng}}}
+  - {id: Q17, team: Operations, question: "How many learners of the 2014J cohorts were at risk on day 28?", call: {metric: at_risk_learners, filters: {presentation_code: 2014J}}}
+  - {id: Q18, team: Operations, question: "How many learners of programme DDD were at risk on day 28?", call: {metric: at_risk_learners, filters: {program_code: DDD}}}
+  - {id: Q19, team: Sales, question: "How many accounts were at risk in the week of 20 October 2014?", call: {metric: accounts_at_risk, start: "2014-10-20", end: "2014-10-20"}}
+  - {id: Q20, team: Customer Success, question: "What is the completion rate of learners on Pro accounts?", call: {metric: completion_rate, filters: {plan: Pro}}}
+  - {id: Q21, team: Customer Success, question: "What is the withdrawal rate of learners on Enterprise accounts?", call: {metric: withdrawal_rate, filters: {plan: Enterprise}}}
+  - {id: Q22, team: Product, question: "How many learners of programme FFF were active in 2013?", call: {metric: active_learners, filters: {program_code: FFF}, start: "2013-01-01", end: "2013-12-31"}}
+  - {id: Q23, team: Sales, question: "How many enrolments does ACC10 have?", call: {metric: enrolments, filters: {account_id: ACC10}}}
+  - {id: Q24, team: Operations, question: "How many days does it take on average to complete programme AAA?", call: {metric: avg_days_to_complete, filters: {program_code: AAA}}}
+  - {id: Q25, team: Operations, question: "What is the completion rate of the 2013 cohorts?", call: {metric: completion_rate, filters: {cohort_year: 2013}}}

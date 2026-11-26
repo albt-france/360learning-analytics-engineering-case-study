@@ -1,0 +1,609 @@
+year,training_domain,files,amount_eur
+2020,"Accueil, hotellerie, tourisme",10649,7802136
+2020,"Agro-alimentaire, alimentation, cuisine",26642,24785968
+2020,"Aménagement du territoire, urbanisme",444,753960
+2020,"Aménagement paysager (parcs, jardins, espaces verts, terrains de sport)",239,438526
+2020,"Animation sportive, culturelle et de Loisirs",4408,8450864
+2020,Application des droits et statuts des personnes,118,277895
+2020,Arts plastiques,1052,1724605
+2020,Autres disciplines artistiques et spécialités artistiques plurivalentes,63,118761
+2020,Bâtiment : construction et couverture,903,2537128
+2020,Bâtiment : finitions,7767,6598848
+2020,Chimie,632,337565
+2020,"Chimie-biologie, biochimie",5,23760
+2020,"Coiffure, esthétique et autres spécialites de services aux personnes",30115,29731344
+2020,"Commerce, vente",9044,14456917
+2020,"Comptabilite, gestion",14120,21517619
+2020,Cuirs et peaux,330,693118
+2020,"Developpement des capacités d orientation,d insertion ou de réinsertion sociales et professionnelles",167269,193406992
+2020,"Documentation, bibliothèque, administration des données",206,343139
+2020,"Droit, sciences politiques",570,1121704
+2020,Développement des capacités comportementales et relationnelles,4881,7648367
+2020,Développement des capacités individuelles d organisation,2351,3651222
+2020,Développement et protection du patrimoine culturel,83,109633
+2020,Economie,495,888560
+2020,"Electricite, électronique",3980,4720589
+2020,"Energie, génie climatique",3954,5203124
+2020,"Enseignement, formation",14548,22518404
+2020,"Finances, banque, assurances, immobilier",12658,14814518
+2020,"Forets, espaces naturels, faune sauvage, pêche",154,279766
+2020,Formations générales,5772,5287553
+2020,"Français, littérature et civilisation française",30,38462
+2020,Géographie,13,18051
+2020,"Habillement (y.c. mode, couture)",3487,5219203
+2020,Histoire,23,35517
+2020,"Informatique, traitement de l'information, réseaux de transmission",120419,165534217
+2020,Journalisme et communication,1637,1871197
+2020,Langues et civilisations anciennes,12,16892
+2020,"Langues vivantes, civilisations étrangères et régionales",117312,156308694
+2020,Linguistique,71,119722
+2020,Mathématiques,40,88646
+2020,"Matériaux de construction, verre, céramique",419,604379
+2020,"Mines et carrières, génie civil, topographie",398,605107
+2020,Moteurs et mécanique auto,2220,2824656
+2020,"Musique, arts du spectacle",676,1409725
+2020,Mécanique aéronautique et spatiale,551,433759
+2020,"Mécanique générale et de précision, usinage",461,882771
+2020,"Métallurgie (y.c. sidérurgie, fonderie, non ferreux...)",527,864512
+2020,NC,93500,118811154
+2020,"Nettoyage, assainissement, protection de l'environnement",881,1220892
+2020,"Papier, carton",15,41275
+2020,"Philosophie, éthique et théologie",25,39759
+2020,Physique,9,23818
+2020,Physique-chimie,1,1100
+2020,"Plasturgie, matériaux composites",33,28073
+2020,"Productions animales, élevage spécialisé, aquaculture, soins aux animaux (y.c. vétérinaire)",7733,6027201
+2020,"Productions végétales, cultures spécialisées et protection des cultures",927,811576
+2020,Psychologie,600,852904
+2020,"Ressources humaines, gestion du personnel, gestion de l'emploi",18607,38489246
+2020,Santé,8192,13207971
+2020,Sciences de la terre,5,10770
+2020,Sciences de la vie,17,18153
+2020,"Sciences naturelles, biologie-géologie",1,2500
+2020,"Sciences sociales (y.c. démographie, anthropologie)",13,12947
+2020,"Secrétariat, bureautique",13425,24410895
+2020,Spécialites pluritechnologiques matériaux souples,9,30310
+2020,Spécialites pluritechnologiques mécanique-electricite,269,785343
+2020,Spécialites plurivalentes de l'agronomie et de l'agriculture,2265,3032971
+2020,Spécialites plurivalentes de la communication et de l'information,9935,14834662
+2020,Spécialites plurivalentes des services,2137,3236833
+2020,Spécialites plurivalentes des services a la collectivité,1735,4475487
+2020,Spécialites plurivalentes des services aux personnes,9347,22254950
+2020,Spécialités concernant plusieurs capacités,5031,6607751
+2020,Spécialités littéraires et artistiques plurivalentes,45,64884
+2020,Spécialités militaires,5,9000
+2020,Spécialités pluri-scientifiques,36,117158
+2020,"Spécialités pluridisciplinaires, sciences humaines et droit",102,294672
+2020,Spécialités pluritechnologiques des transformations,55,195097
+2020,"Spécialités pluritechnologiques génie civil, construction, bois",18133,20159521
+2020,Spécialités plurivalentes des échanges et de la gestion,27043,29549799
+2020,"Structures métalliques (y.c. soudure, carrosserie, coque bateau, cellule avion)",2281,4173790
+2020,"Sécurite des biens et des personnes, police, surveillance",44200,27746370
+2020,"Techniques de l'image et du son, métiers connexes du spectacle",3648,6154996
+2020,Techniques de l'imprimerie et de l'édition,905,1668532
+2020,Technologies de commandes des transformations industrielles,484,1154854
+2020,Technologies industrielles fondamentales,1052,2473855
+2020,Textile,52,97891
+2020,Transformations chimiques et apparentées (y.c. industrie pharmaceutique),69,204038
+2020,"Transports, manutention, magasinage",279266,285687363
+2020,Travail du bois et de l'ameublement,463,1591596
+2020,Travail social,9230,18822591
+2020,"Vie familiale, vie sociale et autres formations au développement personnel",2,2520
+2021,"Accueil, hotellerie, tourisme",22576,17491409
+2021,"Agro-alimentaire, alimentation, cuisine",40146,40205627
+2021,"Aménagement du territoire, urbanisme",707,1185484
+2021,"Aménagement paysager (parcs, jardins, espaces verts, terrains de sport)",522,811473
+2021,"Animation sportive, culturelle et de Loisirs",7462,13597670
+2021,Application des droits et statuts des personnes,261,523028
+2021,Arts plastiques,465,781799
+2021,Autres disciplines artistiques et spécialités artistiques plurivalentes,186,360111
+2021,Bâtiment : construction et couverture,2392,5446285
+2021,Bâtiment : finitions,14523,15991694
+2021,Chimie,896,493329
+2021,"Chimie-biologie, biochimie",10,26856
+2021,"Coiffure, esthétique et autres spécialites de services aux personnes",68853,74361830
+2021,"Commerce, vente",23303,36024392
+2021,"Comptabilite, gestion",19946,31507914
+2021,Cuirs et peaux,683,1293392
+2021,"Developpement des capacités d orientation,d insertion ou de réinsertion sociales et professionnelles",353833,520612641
+2021,"Documentation, bibliothèque, administration des données",510,831753
+2021,"Droit, sciences politiques",988,1670379
+2021,Développement des capacités comportementales et relationnelles,9829,16379403
+2021,Développement des capacités individuelles d organisation,4387,7817094
+2021,Développement et protection du patrimoine culturel,95,180549
+2021,Economie,687,1082357
+2021,"Electricite, électronique",6877,9238695
+2021,"Energie, génie climatique",7153,9878867
+2021,"Enseignement, formation",27879,46261603
+2021,"Finances, banque, assurances, immobilier",19695,27684443
+2021,"Forets, espaces naturels, faune sauvage, pêche",300,516300
+2021,Formations générales,17422,16630591
+2021,"Français, littérature et civilisation française",12,12453
+2021,Géographie,7,6084
+2021,"Habillement (y.c. mode, couture)",6432,10860171
+2021,Histoire,15,21700
+2021,"Informatique, traitement de l'information, réseaux de transmission",343706,524375562
+2021,Journalisme et communication,2792,4143343
+2021,Langues et civilisations anciennes,13,17788
+2021,"Langues vivantes, civilisations étrangères et régionales",299439,453235862
+2021,Linguistique,346,709572
+2021,Mathématiques,65,153166
+2021,"Matériaux de construction, verre, céramique",1002,1240675
+2021,"Mines et carrières, génie civil, topographie",498,860625
+2021,Moteurs et mécanique auto,3151,4493086
+2021,"Musique, arts du spectacle",813,1482776
+2021,Mécanique aéronautique et spatiale,689,571890
+2021,"Mécanique générale et de précision, usinage",2215,4001127
+2021,"Métallurgie (y.c. sidérurgie, fonderie, non ferreux...)",1077,1926623
+2021,NC,187653,258495960
+2021,"Nettoyage, assainissement, protection de l'environnement",583,866696
+2021,"Papier, carton",5,15822
+2021,"Philosophie, éthique et théologie",43,76804
+2021,Physique,15,33224
+2021,Physique-chimie,10,5929
+2021,"Plasturgie, matériaux composites",5,21128
+2021,Pratiques sportives (y compris : arts martiaux),5,14965
+2021,"Productions animales, élevage spécialisé, aquaculture, soins aux animaux (y.c. vétérinaire)",12893,9542832
+2021,"Productions végétales, cultures spécialisées et protection des cultures",1858,1801447
+2021,Psychologie,790,1026579
+2021,"Ressources humaines, gestion du personnel, gestion de l'emploi",20063,48007709
+2021,Santé,20036,30311582
+2021,Sciences de la terre,49,84385
+2021,Sciences de la vie,16,32761
+2021,"Sciences sociales (y.c. démographie, anthropologie)",27,53106
+2021,"Secrétariat, bureautique",31517,51766179
+2021,Spécialites pluritechnologiques matériaux souples,20,52280
+2021,Spécialites pluritechnologiques mécanique-electricite,300,998408
+2021,Spécialites plurivalentes de l'agronomie et de l'agriculture,3620,5334582
+2021,Spécialites plurivalentes de la communication et de l'information,14175,22774328
+2021,Spécialites plurivalentes des services,2733,4021836
+2021,Spécialites plurivalentes des services a la collectivité,3713,9183919
+2021,Spécialites plurivalentes des services aux personnes,17894,34539372
+2021,Spécialités concernant plusieurs capacités,5353,7607374
+2021,Spécialités littéraires et artistiques plurivalentes,33,58903
+2021,Spécialités militaires,55,61200
+2021,Spécialités pluri-scientifiques,54,248738
+2021,"Spécialités pluridisciplinaires, sciences humaines et droit",119,285647
+2021,Spécialités pluritechnologiques des transformations,34,75646
+2021,"Spécialités pluritechnologiques génie civil, construction, bois",29361,34251965
+2021,Spécialités plurivalentes des échanges et de la gestion,33710,39386120
+2021,"Structures métalliques (y.c. soudure, carrosserie, coque bateau, cellule avion)",3997,8289476
+2021,"Sécurite des biens et des personnes, police, surveillance",63942,43246877
+2021,"Techniques de l'image et du son, métiers connexes du spectacle",24213,36575774
+2021,Techniques de l'imprimerie et de l'édition,3887,5853749
+2021,Technologies de commandes des transformations industrielles,679,1441177
+2021,Technologies industrielles fondamentales,1471,3958523
+2021,Textile,161,307323
+2021,Transformations chimiques et apparentées (y.c. industrie pharmaceutique),129,414597
+2021,"Transports, manutention, magasinage",534322,570298420
+2021,Travail du bois et de l'ameublement,1139,2959830
+2021,Travail social,15522,33310750
+2022,"Accueil, hotellerie, tourisme",6935,9534301
+2022,"Agro-alimentaire, alimentation, cuisine",45437,45775208
+2022,"Aménagement du territoire, urbanisme",360,1181612
+2022,"Aménagement paysager (parcs, jardins, espaces verts, terrains de sport)",546,734094
+2022,"Animation sportive, culturelle et de Loisirs",8291,15647296
+2022,Application des droits et statuts des personnes,348,870647
+2022,Arts plastiques,10,16480
+2022,Autres disciplines artistiques et spécialités artistiques plurivalentes,87,222523
+2022,Bâtiment : construction et couverture,1175,3765529
+2022,Bâtiment : finitions,5284,9468803
+2022,Chimie,21,10595
+2022,"Coiffure, esthétique et autres spécialites de services aux personnes",53248,66634194
+2022,"Commerce, vente",19887,33733982
+2022,"Comptabilite, gestion",14196,22984042
+2022,Cuirs et peaux,661,1110312
+2022,"Developpement des capacités d orientation,d insertion ou de réinsertion sociales et professionnelles",422632,678167789
+2022,"Documentation, bibliothèque, administration des données",126,269740
+2022,"Droit, sciences politiques",708,1007204
+2022,Développement des capacités comportementales et relationnelles,51,78309
+2022,Développement des capacités individuelles d organisation,42,54054
+2022,Développement et protection du patrimoine culturel,72,184729
+2022,Economie,115,352389
+2022,"Electricite, électronique",2828,5067323
+2022,"Energie, génie climatique",3268,5482256
+2022,"Enseignement, formation",53455,82647597
+2022,"Finances, banque, assurances, immobilier",19664,27708785
+2022,"Forets, espaces naturels, faune sauvage, pêche",201,438228
+2022,Formations générales,2263,4068622
+2022,"Français, littérature et civilisation française",10,11798
+2022,Géographie,7,17181
+2022,"Habillement (y.c. mode, couture)",5990,10645588
+2022,Histoire,5,8624
+2022,"Informatique, traitement de l'information, réseaux de transmission",295738,486640728
+2022,Journalisme et communication,3674,5724422
+2022,Langues et civilisations anciennes,15,17941
+2022,"Langues vivantes, civilisations étrangères et régionales",276224,440723155
+2022,Linguistique,328,696161
+2022,Mathématiques,120,226784
+2022,"Matériaux de construction, verre, céramique",1067,1736615
+2022,"Mines et carrières, génie civil, topographie",261,788696
+2022,Moteurs et mécanique auto,1330,3578857
+2022,"Musique, arts du spectacle",1070,1806522
+2022,Mécanique aéronautique et spatiale,231,326503
+2022,"Mécanique générale et de précision, usinage",12807,22046284
+2022,"Métallurgie (y.c. sidérurgie, fonderie, non ferreux...)",791,1228558
+2022,NC,16134,21847376
+2022,"Nettoyage, assainissement, protection de l'environnement",1563,1546164
+2022,"Papier, carton",1,1735
+2022,"Philosophie, éthique et théologie",47,87690
+2022,Physique,2,10622
+2022,"Plasturgie, matériaux composites",6,25914
+2022,"Productions animales, élevage spécialisé, aquaculture, soins aux animaux (y.c. vétérinaire)",12942,7706440
+2022,"Productions végétales, cultures spécialisées et protection des cultures",1775,1432231
+2022,Psychologie,348,441586
+2022,"Ressources humaines, gestion du personnel, gestion de l'emploi",16545,42644679
+2022,Santé,12220,21928333
+2022,Sciences de la terre,392,656820
+2022,Sciences de la vie,8,14916
+2022,"Sciences naturelles, biologie-géologie",1,1435
+2022,"Sciences sociales (y.c. démographie, anthropologie)",15,32361
+2022,"Secrétariat, bureautique",61441,108022323
+2022,Spécialites pluritechnologiques matériaux souples,8,45373
+2022,Spécialites pluritechnologiques mécanique-electricite,139,462249
+2022,Spécialites plurivalentes de l'agronomie et de l'agriculture,5365,7483704
+2022,Spécialites plurivalentes de la communication et de l'information,12112,23931652
+2022,Spécialites plurivalentes des services,1213,2308655
+2022,Spécialites plurivalentes des services a la collectivité,24969,50308331
+2022,Spécialites plurivalentes des services aux personnes,12224,24116897
+2022,Spécialités concernant plusieurs capacités,12,10578
+2022,Spécialités littéraires et artistiques plurivalentes,19,38759
+2022,Spécialités militaires,122,447310
+2022,Spécialités pluri-scientifiques,15,65684
+2022,"Spécialités pluridisciplinaires, sciences humaines et droit",125,315565
+2022,Spécialités pluritechnologiques des transformations,22,42240
+2022,"Spécialités pluritechnologiques génie civil, construction, bois",20928,28145608
+2022,Spécialités plurivalentes des échanges et de la gestion,26043,35378682
+2022,"Structures métalliques (y.c. soudure, carrosserie, coque bateau, cellule avion)",3620,7636875
+2022,"Sécurite des biens et des personnes, police, surveillance",56652,44267606
+2022,"Techniques de l'image et du son, métiers connexes du spectacle",6401,12481425
+2022,Techniques de l'imprimerie et de l'édition,12090,20871141
+2022,Technologies de commandes des transformations industrielles,133,338103
+2022,Technologies industrielles fondamentales,1028,3058577
+2022,Textile,275,454782
+2022,Transformations chimiques et apparentées (y.c. industrie pharmaceutique),122,237917
+2022,"Transports, manutention, magasinage",503325,504818166
+2022,Travail du bois et de l'ameublement,1182,3068348
+2022,Travail social,12224,27704297
+2023,"Accueil, hotellerie, tourisme",7173,10111860
+2023,"Agro-alimentaire, alimentation, cuisine",11081,21394521
+2023,"Aménagement du territoire, urbanisme",327,799621
+2023,"Aménagement paysager (parcs, jardins, espaces verts, terrains de sport)",681,895877
+2023,"Animation sportive, culturelle et de Loisirs",7457,16065653
+2023,Application des droits et statuts des personnes,478,1196128
+2023,Arts plastiques,3,11388
+2023,Autres disciplines artistiques et spécialités artistiques plurivalentes,74,179664
+2023,Bâtiment : construction et couverture,1158,4799230
+2023,Bâtiment : finitions,4697,10930095
+2023,Chimie,1,2200
+2023,"Coiffure, esthétique et autres spécialites de services aux personnes",49058,72681712
+2023,"Commerce, vente",22470,46166261
+2023,"Comptabilite, gestion",16126,27449832
+2023,Cuirs et peaux,629,987092
+2023,"Developpement des capacités d orientation,d insertion ou de réinsertion sociales et professionnelles",187588,316886524
+2023,"Documentation, bibliothèque, administration des données",100,276601
+2023,"Droit, sciences politiques",736,1122788
+2023,Développement des capacités comportementales et relationnelles,40,76806
+2023,Développement et protection du patrimoine culturel,70,160562
+2023,Economie,89,273061
+2023,"Electricite, électronique",3764,6013760
+2023,"Energie, génie climatique",3269,5982260
+2023,"Enseignement, formation",26587,47608939
+2023,"Finances, banque, assurances, immobilier",14600,26481374
+2023,"Forets, espaces naturels, faune sauvage, pêche",231,441850
+2023,Formations générales,447,620837
+2023,"Français, littérature et civilisation française",7,10555
+2023,Géographie,9,13595
+2023,"Habillement (y.c. mode, couture)",5631,10645133
+2023,Histoire,16,29584
+2023,"Informatique, traitement de l'information, réseaux de transmission",164180,329327117
+2023,Journalisme et communication,2137,3935724
+2023,Langues et civilisations anciennes,8,9001
+2023,"Langues vivantes, civilisations étrangères et régionales",157176,277881374
+2023,Linguistique,522,1293107
+2023,Mathématiques,33,91048
+2023,"Matériaux de construction, verre, céramique",1229,2423529
+2023,"Mines et carrières, génie civil, topographie",179,650957
+2023,Moteurs et mécanique auto,2638,6458675
+2023,"Musique, arts du spectacle",789,1321785
+2023,Mécanique aéronautique et spatiale,223,309922
+2023,"Mécanique générale et de précision, usinage",9394,20183802
+2023,"Métallurgie (y.c. sidérurgie, fonderie, non ferreux...)",703,1329129
+2023,NC,110,479843
+2023,"Nettoyage, assainissement, protection de l'environnement",3371,4181902
+2023,"Papier, carton",1,930
+2023,"Philosophie, éthique et théologie",46,84022
+2023,Physique,9,13756
+2023,"Plasturgie, matériaux composites",14,34918
+2023,Pratiques sportives (y compris : arts martiaux),19,25786
+2023,"Productions animales, élevage spécialisé, aquaculture, soins aux animaux (y.c. vétérinaire)",12517,7947764
+2023,"Productions végétales, cultures spécialisées et protection des cultures",1475,1387097
+2023,Psychologie,436,568316
+2023,"Ressources humaines, gestion du personnel, gestion de l'emploi",16430,45216350
+2023,Santé,11064,21917631
+2023,Sciences de la terre,144,280579
+2023,Sciences de la vie,11,16886
+2023,"Sciences sociales (y.c. démographie, anthropologie)",24,58439
+2023,"Secrétariat, bureautique",38647,87818104
+2023,Spécialites pluritechnologiques mécanique-electricite,148,679735
+2023,Spécialites plurivalentes de l'agronomie et de l'agriculture,6178,8612461
+2023,Spécialites plurivalentes de la communication et de l'information,24393,51460509
+2023,Spécialites plurivalentes des services,733,1472958
+2023,Spécialites plurivalentes des services a la collectivité,17785,44612184
+2023,Spécialites plurivalentes des services aux personnes,10780,19808615
+2023,Spécialités littéraires et artistiques plurivalentes,24,51448
+2023,Spécialités militaires,189,573300
+2023,Spécialités pluri-scientifiques,63,337837
+2023,"Spécialités pluridisciplinaires, sciences humaines et droit",224,594176
+2023,Spécialités pluritechnologiques des transformations,15,43218
+2023,"Spécialités pluritechnologiques génie civil, construction, bois",18031,27454141
+2023,Spécialités plurivalentes des échanges et de la gestion,26200,38529491
+2023,"Structures métalliques (y.c. soudure, carrosserie, coque bateau, cellule avion)",1097,3158417
+2023,"Sécurite des biens et des personnes, police, surveillance",27121,30395165
+2023,"Techniques de l'image et du son, métiers connexes du spectacle",7395,15748824
+2023,Techniques de l'imprimerie et de l'édition,13786,32221823
+2023,Technologies de commandes des transformations industrielles,217,576759
+2023,Technologies industrielles fondamentales,1060,3064627
+2023,Textile,320,542694
+2023,Transformations chimiques et apparentées (y.c. industrie pharmaceutique),128,290723
+2023,"Transports, manutention, magasinage",490261,499465635
+2023,Travail du bois et de l'ameublement,1312,3526961
+2023,Travail social,11464,27771742
+2024,"Accueil, hotellerie, tourisme",7866,11055717
+2024,"Agro-alimentaire, alimentation, cuisine",12337,26415611
+2024,"Aménagement du territoire, urbanisme",594,1449430
+2024,"Aménagement paysager (parcs, jardins, espaces verts, terrains de sport)",849,1204139
+2024,"Animation sportive, culturelle et de Loisirs",10417,26673960
+2024,Application des droits et statuts des personnes,471,1197319
+2024,Arts plastiques,3,10325
+2024,Autres disciplines artistiques et spécialités artistiques plurivalentes,80,226647
+2024,Bâtiment : construction et couverture,1256,5454117
+2024,Bâtiment : finitions,4874,11914959
+2024,Chimie,9,35787
+2024,"Coiffure, esthétique et autres spécialites de services aux personnes",43960,71718186
+2024,"Commerce, vente",20944,44510705
+2024,"Comptabilite, gestion",17129,31937945
+2024,Cuirs et peaux,772,1258385
+2024,"Developpement des capacités d orientation,d insertion ou de réinsertion sociales et professionnelles",174496,319999429
+2024,"Documentation, bibliothèque, administration des données",80,260467
+2024,"Droit, sciences politiques",1062,2052827
+2024,Développement des capacités comportementales et relationnelles,174,537463
+2024,Développement des capacités individuelles d organisation,2,10417
+2024,"Développement des capacités mentales, apprentissage de base",7,17160
+2024,Développement et protection du patrimoine culturel,140,354801
+2024,Economie,43,216419
+2024,"Electricite, électronique",4646,8311369
+2024,"Energie, génie climatique",3179,6202469
+2024,"Enseignement, formation",32081,63687494
+2024,"Finances, banque, assurances, immobilier",11880,27778561
+2024,"Forets, espaces naturels, faune sauvage, pêche",220,544240
+2024,Formations générales,453,668300
+2024,"Français, littérature et civilisation française",16,38455
+2024,Géographie,13,41373
+2024,"Habillement (y.c. mode, couture)",5991,12472097
+2024,Histoire,25,89521
+2024,"Informatique, traitement de l'information, réseaux de transmission",100609,212419362
+2024,Journalisme et communication,2163,4202067
+2024,Langues et civilisations anciennes,16,34842
+2024,"Langues vivantes, civilisations étrangères et régionales",144061,283276592
+2024,Linguistique,21,69297
+2024,Mathématiques,48,158343
+2024,"Matériaux de construction, verre, céramique",1652,3462848
+2024,"Mines et carrières, génie civil, topographie",192,913274
+2024,Moteurs et mécanique auto,3792,9541241
+2024,"Musique, arts du spectacle",993,1787789
+2024,Mécanique aéronautique et spatiale,198,343369
+2024,"Mécanique générale et de précision, usinage",10534,24129837
+2024,"Métallurgie (y.c. sidérurgie, fonderie, non ferreux...)",615,1291466
+2024,NC,12,103981
+2024,"Nettoyage, assainissement, protection de l'environnement",2006,3118581
+2024,"Papier, carton",4,3840
+2024,"Philosophie, éthique et théologie",42,85584
+2024,Physique,4,23824
+2024,"Plasturgie, matériaux composites",5,23062
+2024,Pratiques sportives (y compris : arts martiaux),64,194643
+2024,"Productions animales, élevage spécialisé, aquaculture, soins aux animaux (y.c. vétérinaire)",13192,8708126
+2024,"Productions végétales, cultures spécialisées et protection des cultures",2827,2276152
+2024,Psychologie,460,784863
+2024,"Ressources humaines, gestion du personnel, gestion de l'emploi",16544,51236729
+2024,Santé,14111,30680983
+2024,Sciences de la terre,30,89565
+2024,Sciences de la vie,3,17137
+2024,"Sciences sociales (y.c. démographie, anthropologie)",15,22791
+2024,"Secrétariat, bureautique",19754,47233217
+2024,Spécialites pluritechnologiques matériaux souples,4,10500
+2024,Spécialites pluritechnologiques mécanique-electricite,73,354732
+2024,Spécialites plurivalentes de l'agronomie et de l'agriculture,6792,10358279
+2024,Spécialites plurivalentes de la communication et de l'information,16711,36017764
+2024,Spécialites plurivalentes des services,806,1790748
+2024,Spécialites plurivalentes des services a la collectivité,1684,5212107
+2024,Spécialites plurivalentes des services aux personnes,5307,14070776
+2024,Spécialités littéraires et artistiques plurivalentes,9,37915
+2024,Spécialités militaires,234,752000
+2024,Spécialités pluri-scientifiques,72,422716
+2024,"Spécialités pluridisciplinaires, sciences humaines et droit",306,829170
+2024,Spécialités pluritechnologiques des transformations,50,224034
+2024,"Spécialités pluritechnologiques génie civil, construction, bois",17409,27210494
+2024,Spécialités plurivalentes des échanges et de la gestion,24852,47110795
+2024,"Structures métalliques (y.c. soudure, carrosserie, coque bateau, cellule avion)",1337,4051405
+2024,"Sécurite des biens et des personnes, police, surveillance",28984,36474382
+2024,"Techniques de l'image et du son, métiers connexes du spectacle",7702,17711922
+2024,Techniques de l'imprimerie et de l'édition,8472,17957867
+2024,Technologies de commandes des transformations industrielles,204,589502
+2024,Technologies industrielles fondamentales,1288,3938917
+2024,Textile,391,745543
+2024,Transformations chimiques et apparentées (y.c. industrie pharmaceutique),173,388828
+2024,"Transports, manutention, magasinage",659711,731291692
+2024,Travail du bois et de l'ameublement,2173,5678504
+2024,Travail social,12853,32834308
+2025,"Accueil, hotellerie, tourisme",8067,13071446
+2025,"Agro-alimentaire, alimentation, cuisine",12614,30272401
+2025,"Aménagement du territoire, urbanisme",715,1653650
+2025,"Aménagement paysager (parcs, jardins, espaces verts, terrains de sport)",848,1533385
+2025,"Animation sportive, culturelle et de Loisirs",11936,28844604
+2025,Application des droits et statuts des personnes,626,1805555
+2025,Arts plastiques,14,51945
+2025,Autres disciplines artistiques et spécialités artistiques plurivalentes,120,226048
+2025,Bâtiment : construction et couverture,2086,8478727
+2025,Bâtiment : finitions,4832,12278606
+2025,Chimie,8,8146
+2025,"Coiffure, esthétique et autres spécialites de services aux personnes",47064,79941185
+2025,"Commerce, vente",18096,42730970
+2025,"Comptabilite, gestion",19311,39780854
+2025,Cuirs et peaux,561,1193014
+2025,"Developpement des capacités d orientation,d insertion ou de réinsertion sociales et professionnelles",137301,268136580
+2025,"Documentation, bibliothèque, administration des données",151,435602
+2025,"Droit, sciences politiques",1525,2914161
+2025,Développement des capacités comportementales et relationnelles,248,791214
+2025,Développement des capacités individuelles d organisation,1,860
+2025,"Développement des capacités mentales, apprentissage de base",21,45805
+2025,Développement et protection du patrimoine culturel,141,363511
+2025,Economie,9,48000
+2025,"Electricite, électronique",6804,11642629
+2025,"Energie, génie climatique",3573,7461397
+2025,"Enseignement, formation",28805,68589166
+2025,"Finances, banque, assurances, immobilier",12550,37886613
+2025,"Forets, espaces naturels, faune sauvage, pêche",229,590419
+2025,Formations générales,501,1088738
+2025,"Français, littérature et civilisation française",7,11158
+2025,"Habillement (y.c. mode, couture)",6453,15258085
+2025,Histoire,11,18021
+2025,"Informatique, traitement de l'information, réseaux de transmission",96624,232583810
+2025,Journalisme et communication,3923,7944626
+2025,Langues et civilisations anciennes,18,23477
+2025,"Langues vivantes, civilisations étrangères et régionales",138538,302250508
+2025,Linguistique,26,46875
+2025,Mathématiques,32,87235
+2025,"Matériaux de construction, verre, céramique",1422,3360602
+2025,"Mines et carrières, génie civil, topographie",365,1328335
+2025,Moteurs et mécanique auto,5086,13505069
+2025,"Musique, arts du spectacle",891,2912100
+2025,Mécanique aéronautique et spatiale,313,511372
+2025,"Mécanique générale et de précision, usinage",4408,11635889
+2025,"Métallurgie (y.c. sidérurgie, fonderie, non ferreux...)",776,2017748
+2025,NC,206,770785
+2025,"Nettoyage, assainissement, protection de l'environnement",3180,3033523
+2025,"Papier, carton",2,5800
+2025,"Philosophie, éthique et théologie",41,79736
+2025,Physique,8,61771
+2025,"Plasturgie, matériaux composites",9,57016
+2025,Pratiques sportives (y compris : arts martiaux),117,326157
+2025,"Productions animales, élevage spécialisé, aquaculture, soins aux animaux (y.c. vétérinaire)",13352,9801708
+2025,"Productions végétales, cultures spécialisées et protection des cultures",3324,2573613
+2025,Psychologie,423,699736
+2025,"Ressources humaines, gestion du personnel, gestion de l'emploi",19049,61264003
+2025,Santé,16107,37000960
+2025,Sciences de la terre,11,24581
+2025,Sciences de la vie,10,15013
+2025,"Sciences sociales (y.c. démographie, anthropologie)",19,94201
+2025,"Secrétariat, bureautique",16348,42024189
+2025,Spécialites pluritechnologiques matériaux souples,5,13095
+2025,Spécialites pluritechnologiques mécanique-electricite,65,315699
+2025,Spécialites plurivalentes de l'agronomie et de l'agriculture,7261,12505503
+2025,Spécialites plurivalentes de la communication et de l'information,26492,63859411
+2025,Spécialites plurivalentes des services,833,2036164
+2025,Spécialites plurivalentes des services a la collectivité,800,2476335
+2025,Spécialites plurivalentes des services aux personnes,4593,11867108
+2025,Spécialités littéraires et artistiques plurivalentes,6,14397
+2025,Spécialités militaires,373,965475
+2025,Spécialités pluri-scientifiques,78,467423
+2025,"Spécialités pluridisciplinaires, sciences humaines et droit",369,1104050
+2025,Spécialités pluritechnologiques des transformations,53,236580
+2025,"Spécialités pluritechnologiques génie civil, construction, bois",18655,31075191
+2025,Spécialités plurivalentes des échanges et de la gestion,29460,59569388
+2025,"Structures métalliques (y.c. soudure, carrosserie, coque bateau, cellule avion)",1646,5580454
+2025,"Sécurite des biens et des personnes, police, surveillance",36702,50659786
+2025,"Techniques de l'image et du son, métiers connexes du spectacle",8762,23234512
+2025,Techniques de l'imprimerie et de l'édition,2056,4825878
+2025,Technologies de commandes des transformations industrielles,85,298018
+2025,Technologies industrielles fondamentales,2444,7788686
+2025,Textile,356,829011
+2025,Transformations chimiques et apparentées (y.c. industrie pharmaceutique),189,547268
+2025,"Transports, manutention, magasinage",532580,643710848
+2025,Travail du bois et de l'ameublement,2183,5745909
+2025,Travail social,12998,36017189
+2026,"Accueil, hotellerie, tourisme",7907,14545931
+2026,"Agro-alimentaire, alimentation, cuisine",10024,24585440
+2026,"Aménagement du territoire, urbanisme",580,1595732
+2026,"Aménagement paysager (parcs, jardins, espaces verts, terrains de sport)",563,1323678
+2026,"Animation sportive, culturelle et de Loisirs",11181,28735190
+2026,Application des droits et statuts des personnes,489,1624242
+2026,Arts plastiques,15,115021
+2026,Autres disciplines artistiques et spécialités artistiques plurivalentes,578,3258791
+2026,Bâtiment : construction et couverture,2216,8971262
+2026,Bâtiment : finitions,4006,9792102
+2026,Chimie,17,38924
+2026,"Coiffure, esthétique et autres spécialites de services aux personnes",41691,67800405
+2026,"Commerce, vente",14197,31459149
+2026,"Comptabilite, gestion",17576,39013967
+2026,Cuirs et peaux,585,1172138
+2026,"Developpement des capacités d orientation,d insertion ou de réinsertion sociales et professionnelles",100814,192038438
+2026,"Documentation, bibliothèque, administration des données",256,688589
+2026,"Droit, sciences politiques",1452,2958031
+2026,Développement des capacités comportementales et relationnelles,179,362888
+2026,Développement des capacités individuelles d organisation,27,23220
+2026,"Développement des capacités mentales, apprentissage de base",4,9505
+2026,Développement et protection du patrimoine culturel,145,403220
+2026,"Electricite, électronique",9352,15825510
+2026,"Energie, génie climatique",5787,11051119
+2026,"Enseignement, formation",23930,51428231
+2026,"Finances, banque, assurances, immobilier",12554,40491985
+2026,"Forets, espaces naturels, faune sauvage, pêche",213,486518
+2026,Formations générales,421,771452
+2026,"Français, littérature et civilisation française",10,23125
+2026,"Habillement (y.c. mode, couture)",5596,14647096
+2026,Histoire,20,40251
+2026,"Informatique, traitement de l'information, réseaux de transmission",74856,150852142
+2026,Journalisme et communication,5237,9516693
+2026,Langues et civilisations anciennes,12,21997
+2026,"Langues vivantes, civilisations étrangères et régionales",129767,211562315
+2026,Linguistique,23,50327
+2026,Mathématiques,28,110049
+2026,"Matériaux de construction, verre, céramique",1499,3337537
+2026,"Mines et carrières, génie civil, topographie",859,1896890
+2026,Moteurs et mécanique auto,3996,10859179
+2026,"Musique, arts du spectacle",854,3140373
+2026,Mécanique aéronautique et spatiale,192,380186
+2026,"Mécanique générale et de précision, usinage",3057,5870817
+2026,"Métallurgie (y.c. sidérurgie, fonderie, non ferreux...)",723,1678784
+2026,NC,400,681690
+2026,"Nettoyage, assainissement, protection de l'environnement",3374,2531846
+2026,"Philosophie, éthique et théologie",28,56857
+2026,Physique,6,29090
+2026,"Plasturgie, matériaux composites",3,13038
+2026,Pratiques sportives (y compris : arts martiaux),247,918924
+2026,"Productions animales, élevage spécialisé, aquaculture, soins aux animaux (y.c. vétérinaire)",13777,10607629
+2026,"Productions végétales, cultures spécialisées et protection des cultures",3476,2721662
+2026,Psychologie,382,820176
+2026,"Ressources humaines, gestion du personnel, gestion de l'emploi",16382,55116349
+2026,Santé,16212,41190745
+2026,Sciences de la terre,36,55751
+2026,Sciences de la vie,32,114371
+2026,"Sciences naturelles, biologie-géologie",9,6367
+2026,"Sciences sociales (y.c. démographie, anthropologie)",28,180020
+2026,"Secrétariat, bureautique",18135,44392873
+2026,Spécialites pluritechnologiques matériaux souples,2,3800
+2026,Spécialites pluritechnologiques mécanique-electricite,46,292807
+2026,Spécialites plurivalentes de l'agronomie et de l'agriculture,7071,12420894
+2026,Spécialites plurivalentes de la communication et de l'information,21965,45071690
+2026,Spécialites plurivalentes des services,668,1346379
+2026,Spécialites plurivalentes des services a la collectivité,723,2067877
+2026,Spécialites plurivalentes des services aux personnes,4701,12017395
+2026,Spécialités littéraires et artistiques plurivalentes,9,35977
+2026,Spécialités militaires,331,1058590
+2026,Spécialités pluri-scientifiques,2,13260
+2026,"Spécialités pluridisciplinaires, sciences humaines et droit",244,705329
+2026,Spécialités pluritechnologiques des transformations,66,395017
+2026,"Spécialités pluritechnologiques génie civil, construction, bois",17863,28246591
+2026,Spécialités plurivalentes des échanges et de la gestion,27170,48957785
+2026,"Structures métalliques (y.c. soudure, carrosserie, coque bateau, cellule avion)",1742,6417083
+2026,"Sécurite des biens et des personnes, police, surveillance",35119,48851919
+2026,"Techniques de l'image et du son, métiers connexes du spectacle",9010,32012158
+2026,Techniques de l'imprimerie et de l'édition,1120,2968337
+2026,Technologies de commandes des transformations industrielles,62,248333
+2026,Technologies industrielles fondamentales,4108,10216291
+2026,Textile,475,1190356
+2026,Transformations chimiques et apparentées (y.c. industrie pharmaceutique),155,457743
+2026,"Transports, manutention, magasinage",413506,529656290
+2026,Travail du bois et de l'ameublement,2116,5706075
+2026,Travail social,12757,38693325

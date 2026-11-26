@@ -1,0 +1,78 @@
+version: 2
+
+models:
+  - name: int_learner_daily_activity
+    description: Clicks aggregated to learner x cohort x day x content type, with the active flag.
+    columns:
+      - name: activity_key
+        description: Hash of learner, cohort, day and content type (the grain).
+      - name: learner_key
+        description: "{{ doc('learner_key') }}"
+      - name: cohort_code
+        description: "{{ doc('cohort_code') }}"
+      - name: program_code
+        description: Programme code.
+      - name: presentation_code
+        description: Presentation code.
+      - name: activity_date
+        description: Calendar date (cohort start + day offset, assumption).
+      - name: day_offset
+        description: Day relative to the cohort start.
+      - name: activity_type
+        description: Content type.
+      - name: counts_as_active
+        description: "{{ doc('counts_as_active') }}"
+      - name: clicks
+        description: Sum of clicks.
+      - name: content_items
+        description: Distinct content items used.
+
+  - name: int_enrolment_status
+    description: One row per enrolment with lifecycle flags, calendar dates and activity totals.
+    columns:
+      - name: enrolment_key
+        description: Enrolment key.
+      - name: learner_key
+        description: "{{ doc('learner_key') }}"
+      - name: program_code
+        description: Programme code.
+      - name: presentation_code
+        description: Presentation code.
+      - name: cohort_code
+        description: "{{ doc('cohort_code') }}"
+      - name: cohort_year
+        description: Cohort start year.
+      - name: cohort_start_date
+        description: Cohort start date (assumption).
+      - name: cohort_end_date
+        description: Cohort end date.
+      - name: previous_attempts
+        description: Previous attempts.
+      - name: studied_credits
+        description: Credits studied.
+      - name: final_result
+        description: Final result.
+      - name: registration_day
+        description: Registration day.
+      - name: unregistration_day
+        description: Unregistration day, null if none.
+      - name: unregistration_date
+        description: Calendar unregistration date.
+      - name: is_started
+        description: Not unregistered on or before day 0.
+      - name: is_completed
+        description: Final result Pass or Distinction.
+      - name: is_withdrawn_after_start
+        description: Started and final result Withdrawn.
+      - name: is_enrolled_at_day28
+        description: Not unregistered on or before day 28.
+      - name: enrolment_status
+        description: withdrawn_before_start, withdrawn, completed or not_completed.
+      - name: days_to_complete
+        description: Completers only, day of the last assessed submission.
+      - name: total_clicks
+        description: Clicks over the whole presentation (never used for the day-28 score).
+      - name: clicks_to_day28
+        description: Clicks up to day 28.
+      - name: last_active_day
+        description: Last day with a click.

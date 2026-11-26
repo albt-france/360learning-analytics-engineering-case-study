@@ -1,0 +1,11 @@
+request_id,requester_role,question,due_days,status,hours_spent
+R01,Product manager,"How many learners are active each week, and is it growing?",5,answered,3.0
+R02,CSM lead,Seat utilisation per account in the 90 days before renewal,10,answered,4.5
+R03,Operations manager,"Completion rate per programme, one number we can all quote",5,answered,2.5
+R04,Sales lead,Which accounts are at risk of not renewing?,7,answered,4.0
+R05,Data engineer,Why does the legacy engagement dashboard cost so much to load?,10,answered,3.5
+R06,Product manager,Which content types drive engagement (clicks per active learner)?,5,answered,2.0
+R07,CSM lead,Why do the CS and Product completion numbers differ?,3,answered,2.0
+R08,Head of Customer Success,Can my team ask these questions to an AI assistant safely?,15,answered,6.0
+R09,Operations manager,Which learners need a nudge in the first month?,7,answered,3.0
+R10,Sales lead,Alert: ACC17 active learners -100% week of 2014-10-20. Churn?,1,answered,1.0

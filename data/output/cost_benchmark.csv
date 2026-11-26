@@ -1,0 +1,4 @@
+query,median_seconds,rows_scanned
+legacy (reads the raw click file on every load),0.693,10655280
+governed (incremental activity fact),0.186,5404406
+governed (weekly account table read by dashboards and the MCP server),0.001,7632
